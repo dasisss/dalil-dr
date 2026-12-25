@@ -55,10 +55,10 @@
       (function(){
         try{
           var b=document.getElementById('tg-group-banner');
-          if(!localStorage.getItem('tg-banner-closed-v2')){ b.style.display='block'; }
+          if(!localStorage.getItem('tg-banner-closed-v3')){ b.style.display='block'; }
           document.getElementById('tg-group-close').addEventListener('click',function(){
             b.style.display='none';
-            try{ localStorage.setItem('tg-banner-closed-v2','1'); }catch(e){}
+            try{ localStorage.setItem('tg-banner-closed-v3','1'); }catch(e){}
           });
         }catch(e){}
       })();
