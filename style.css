@@ -1285,6 +1285,49 @@ body.guide-lock { overflow: hidden; }
 }
 .sync-panel .sync-notice[data-kind="error"] { border-color: var(--red, #b03a2e); }
 .sync-panel .sync-notice[data-kind="success"] { border-color: var(--green, #1e7a4f); }
+.sync-panel .sync-notice-confirm {
+  border: 2px solid var(--green, #1e7a4f);
+  padding: 1rem 1.1rem; font-size: 1rem;
+}
+.sync-panel .sync-confirm-title {
+  display: block; font-size: 1.2rem; color: var(--green, #1e7a4f);
+  margin-bottom: .3rem;
+}
+.sync-panel .sync-notice-confirm p { margin: 0 0 .4rem; }
+.sync-panel .sync-notice-confirm .sync-confirm-spam {
+  margin: 0; color: var(--dim, #6f675a); font-size: .92rem;
+}
+/* لافتة استقبال عودة رابط التفعيل، تظهر فوق أي قسم يفتح عليه الموقع */
+.sync-auth-banner {
+  position: fixed; z-index: 9999;
+  top: max(env(safe-area-inset-top, 0px), .75rem);
+  inset-inline: .75rem; margin-inline: auto; max-width: 42rem;
+  background: var(--surface, #fffdf7); color: var(--text, #23201a);
+  border: 2px solid var(--green, #1e7a4f); border-radius: 14px;
+  padding: 1rem 1.1rem; line-height: 1.8;
+  box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .28);
+}
+.sync-auth-banner[data-kind="error"] { border-color: var(--red, #b03a2e); }
+.sync-auth-banner strong { display: block; font-size: 1.2rem; }
+.sync-auth-banner[data-kind="success"] strong { color: var(--green, #1e7a4f); }
+.sync-auth-banner[data-kind="error"] strong { color: var(--red, #b03a2e); }
+.sync-auth-banner p { margin: .25rem 0 0; }
+.sync-auth-banner-actions {
+  display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem;
+}
+.sync-auth-banner button {
+  min-height: 2.75rem; padding: .5rem 1.1rem; border-radius: 10px;
+  border: 1px solid var(--border, #ddd2bc); cursor: pointer; font: inherit;
+  font-weight: 600; background: var(--surface, #fffdf7);
+  color: var(--text, #23201a);
+}
+.sync-auth-banner button.sync-primary {
+  background: var(--accent, #1b2a4a); color: var(--on-accent, #f7f3ea);
+  border-color: var(--accent, #1b2a4a);
+}
+.sync-auth-banner button:focus-visible {
+  outline: 2px solid var(--gold, #b8862b); outline-offset: 2px;
+}
 .sync-panel .sync-notice .sync-actions { margin-top: .6rem; }
 .sync-panel .sync-backup {
   margin-top: 1.4rem; padding-top: 1.1rem;
@@ -1302,9 +1345,3 @@ body.guide-lock { overflow: hidden; }
   .sync-panel .sync-dot[data-state="syncing"] { animation: sync-pulse 1.1s ease-in-out infinite; }
   @keyframes sync-pulse { 50% { opacity: .35; } }
 }
-
-
-      body { margin: 0; padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
-      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: var(--size-element-sm); }
-      label:has(> input[type="checkbox"]) { min-height: var(--size-element-sm); }
-    
