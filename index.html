@@ -26,13 +26,14 @@
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: var(--size-element-sm); }
       label:has(> input[type="checkbox"]) { min-height: var(--size-element-sm); }
     </style>
-    <script>(async()=>{const counts=[4, 1, 1, 1, 1, 1, 1];let base=0;for(const n of counts){const parts=await Promise.all(Array.from({length:n},(_,k)=>fetch("part-"+(base+k)+".txt").then(r=>r.text())));base+=n;const bin=atob(parts.join("").trim());const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));const code=await new Response(stream).text();(0,eval)(code);}})();</script>
     
     
     
     
     
     
+    
+  <script>(async()=>{const counts=[4, 1, 1, 1, 1, 1, 1];let base=0;for(const n of counts){const parts=await Promise.all(Array.from({length:n},(_,k)=>fetch("part-"+(base+k)+".txt").then(r=>r.text())));base+=n;const bin=atob(parts.join("").trim());const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));const code=await new Response(stream).text();(0,eval)(code);}})();</script>
   </head>
   <body>
     <div id="root"></div>
