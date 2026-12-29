@@ -1,5 +1,7 @@
 # تفعيل حساب حفظ التقدم الاختياري (Supabase)
 
+> **مفعّل منذ 29 ديسمبر 2026**: وُضع رابط المشروع `https://tvcxlcpxrckixdmfmxxd.supabase.co` والمفتاح العام Publishable في ثابتي الموقع (النسخة الرئيسية والثابتة)، فصارت أزرار إنشاء الحساب والدخول في «أدواتي» مفعلة. يبقى الحساب اختياريًا لا يحجب شيئًا. الخطوات أدناه للمرجع وإعادة الإعداد عند الحاجة.
+
 الحساب اختياري تمامًا: لا يحجب البنك ولا أدواتي ولا أي محتوى. من لا يسجل يعمل محليًا في جهازه كما الآن. الحساب فقط لحفظ التقدم وخريطة الأخطاء وبطاقات الاسترجاع ومزامنتها بين الهاتف والحاسوب.
 
 ## ما تفعله أنت (مرة واحدة، مجانًا ودون بطاقة)
@@ -25,6 +27,8 @@ create table if not exists public.progress (
 );
 
 alter table public.progress enable row level security;
+
+grant select, insert, update, delete on public.progress to authenticated;
 
 create policy "progress_select_own"
   on public.progress for select
