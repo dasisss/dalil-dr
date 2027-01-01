@@ -48,5 +48,69 @@
         تقدمك يُحفظ محليًا في هذا المتصفح فقط.
       </p>
     </noscript>
+    <script>
+      // تسجيل عامل الخدمة وفحص التحديثات: عند الفتح، وعند عودة التطبيق
+      // إلى الواجهة، وعند عودة الاتصال، وكل ساعة أثناء الاستعمال.
+      // التطبيق المنزّل يُستأنف من الذاكرة دون تنقّل، فبدون هذا الفحص
+      // لا تصله التحديثات. تقدم الطالب المحلي وحسابه لا يُمَسّان.
+      (function () {
+        if (!("serviceWorker" in navigator)) return;
+        var reloading = false;
+        function showUpdateBanner(worker) {
+          if (document.getElementById("pwa-update-banner")) return;
+          var bar = document.createElement("div");
+          bar.id = "pwa-update-banner";
+          bar.setAttribute("role", "alert");
+          bar.style.cssText = "position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99999;background:#132A23;color:#F5EFE2;border:1px solid #F2C46D;border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-family:'IBM Plex Sans Arabic',Tahoma,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45)";
+          var text = document.createElement("span");
+          text.textContent = "يتوفر تحديث جديد للموقع";
+          var btn = document.createElement("button");
+          btn.textContent = "حدّث الآن";
+          btn.style.cssText = "background:#F2C46D;color:#0E1C18;border:0;border-radius:10px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap";
+          btn.onclick = function () {
+            btn.disabled = true;
+            btn.textContent = "جارٍ التحديث…";
+            try { sessionStorage.setItem("dalil-dr-pwa-updated", "1"); } catch (e) {}
+            if (worker) worker.postMessage({ type: "SKIP_WAITING" });
+            setTimeout(function () { if (!reloading) { reloading = true; location.reload(); } }, 1500);
+          };
+          bar.appendChild(text);
+          bar.appendChild(btn);
+          document.body.appendChild(bar);
+        }
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          // إعادة تحميل واحدة فقط بعد طلب التحديث، دون حلقة.
+          var asked = false;
+          try { asked = sessionStorage.getItem("dalil-dr-pwa-updated") === "1"; } catch (e) {}
+          if (asked && !reloading) {
+            reloading = true;
+            try { sessionStorage.removeItem("dalil-dr-pwa-updated"); } catch (e) {}
+            location.reload();
+          }
+        });
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then(function (reg) {
+            function check() { reg.update().catch(function () {}); }
+            check();
+            setInterval(check, 60 * 60 * 1000);
+            document.addEventListener("visibilitychange", function () {
+              if (document.visibilityState === "visible") check();
+            });
+            window.addEventListener("online", check);
+            window.addEventListener("focus", check);
+            if (reg.waiting && navigator.serviceWorker.controller) showUpdateBanner(reg.waiting);
+            reg.addEventListener("updatefound", function () {
+              var worker = reg.installing;
+              if (!worker) return;
+              worker.addEventListener("statechange", function () {
+                if (worker.state === "installed" && navigator.serviceWorker.controller) {
+                  showUpdateBanner(worker);
+                }
+              });
+            });
+          }).catch(function () {});
+        });
+      })();
+    </script>
   </body>
 </html>
